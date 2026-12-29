@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { site, links, contact, levels, knowledge } from '@content';
+---
+<div class="scrim" data-close></div>
+<aside class="drawer" id="drawer" aria-label="Profile" inert>
+  <div class="d-top">
+    <div class="d-photo"><img src="/img/profile.webp" width="93" height="93" alt="" loading="lazy" /></div>
+    <p class="d-name">{site.name}</p>
+    <p class="d-study" set:html={site.study.join('<br>')} />
+  </div>
+  <div class="d-body">
+    <dl>{contact.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <h3>Skills</h3>
+    <ul class="bars">{levels.map(([n, v, img]) => <li style={`--v:${v / 100}`}><p>{img && <img src={`/img/skill-${img}.webp`} width="15" height="15" alt="" loading="lazy" />}<span>{n}</span><b data-n={v}>{v}%</b></p><i></i></li>)}</ul>
+    <hr />
+    <h3 class="k">Knowledge</h3>
+    <ul class="know">{knowledge.map((k) => <li><Icon name="check" w="15.787" h="13.745" />{k}</li>)}</ul>
+    <hr />
+    <p class="d-icons"><a href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="s-linkedin" w="15.333" /></a><a href={links.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="s-github" w="19.662" h="18.843" /></a></p>
+  </div>
+</aside>

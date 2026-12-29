@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import Title from './Title.astro';
+import { projects } from '@content';
+// first link that exists is shown on the card; the picture view shows all of them
+const kinds = [['play', 'View on Play Store', 'googleplay'], ['live', 'Visit Website', 'globe'], ['code', 'Check on Github', 's-github']];
+const cards = projects.map((p) => ({ ...p, links: kinds.filter(([k]) => p[k]).map(([k, label, icon]) => ({ url: p[k], label: p[`${k}Text`] || label, icon })) }));
+---
+<section class="page cards-page" data-page="projects" aria-label="Projects">
+  <Title white="Latest" colour="Projects" />
+  <ul class="grid grid-p scroll">
+    {cards.map((p) => (
+      <li><article class="card card-p">
+        <h3 class:list={[p.name.length > 14 && 'long']}>{p.name}</h3>
+        <p class="p-text">{p.text}</p>
+        <div class="p-links">
+          {p.links.map((l, i) => <a class:list={['p-link', i > 0 && 'extra']} href={l.url} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.name}`}><span>{l.label}</span><Icon name={l.icon} w="19.662" h="18.843" /></a>)}
+          <button class="more" type="button" data-view={p.image || ''} aria-label={`Read more about ${p.name}`}>Read More&gt;&gt;</button>
+        </div>
+      </article></li>
+    ))}
+  </ul>
+</section>

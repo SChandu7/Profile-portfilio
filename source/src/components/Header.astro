@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { nav, links } from '@content';
+---
+<header class="bar">
+  <a class="logo" href="#home" data-go="home" aria-label="Home"><img src="/img/logo.webp" width="42" height="40" alt="" /></a>
+  <button class="menu-btn bar-menu" type="button" data-drawer aria-label="Open profile menu" aria-expanded="false"><Icon name="menu" w="24" /></button>
+  <nav class="nav" aria-label="Main">
+    {nav.map(([id, label]) => <a href={`#${id}`} data-go={id}>{label}</a>)}
+  </nav>
+  <a class="wa" href={links.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" w="15" /><span>Whatsapp</span></a>
+</header>

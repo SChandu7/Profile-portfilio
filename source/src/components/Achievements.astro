@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import Title from './Title.astro';
+import { achievements } from '@content';
+---
+<section class="page cards-page" data-page="achievements" aria-label="Achievements">
+  <Title white={"Achievements &\u00a0"} colour="Experience" />
+  <div class="scroll a-scroll">
+    {achievements.map((group) => (
+      <>
+        <h3 class="g g-hot a-head">{group.title}</h3>
+        <ul class="grid grid-a">
+          {group.items.map((a) => (
+            <li><article class="card card-c card-a">
+              <h3>{a.name}</h3>
+              <p class="by"><span>{a.by}</span><time>{a.date}</time></p>
+              <p class="skills"><b>{a.tag} : </b>{a.value}</p>
+              {a.text && <p class="a-text">{a.text}</p>}
+              {a.image && <button class="pill" type="button" data-view={a.image} aria-label={`Show certificate: ${a.name}`}><span>Certificate</span><Icon name="turn" w="10" /></button>}
+              {!a.image && a.link && <a class="pill" href={a.link} target="_blank" rel="noopener" aria-label={`Open ${a.name}`}><span>{a.linkText || 'Open'}</span><Icon name="turn" w="10" /></a>}
+            </article></li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </div>
+</section>

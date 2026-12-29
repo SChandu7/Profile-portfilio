@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import Title from './Title.astro';
+import { certificates } from '@content';
+---
+<section class="page cards-page" data-page="certifications" aria-label="Certifications">
+  <Title white={"Certifications &\u00a0"} colour="License" />
+  <ul class="grid grid-c scroll">
+    {certificates.map((c) => (
+      <li><article class="card card-c">
+        <h3>{c.name}</h3>
+        <p class="by"><span>{c.by}</span><time>{c.date}</time></p>
+        <p class="skills"><b>Skills : </b>{c.skills}</p>
+        {c.image && <button class="pill" type="button" data-view={c.image} aria-label={`Show certificate: ${c.name}`}><span>Credentials</span><Icon name="turn" w="10" /></button>}
+      </article></li>
+    ))}
+  </ul>
+</section>

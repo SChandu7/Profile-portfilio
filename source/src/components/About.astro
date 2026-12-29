@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { about, links, stats } from '@content';
+const round = [['github', links.github, 'GitHub'], ['linkedin', links.linkedin, 'LinkedIn'], ['twitter', links.x, 'X (Twitter)'], ['whatsapp', links.whatsapp, 'WhatsApp']];
+---
+<section class="page about scroll" data-page="about" aria-label="About us">
+  <div class="about-in">
+    <h2 class="g g-hot about-title">About Me</h2>
+    <p class="about-intro">{about.intro}</p>
+    <h3 class="g g-hot">Education</h3>
+    <div class="edu">{about.education.map((e) => <p set:html={e.join('<br>')} />)}</div>
+    <h3 class="g g-hot">Technical Skills</h3>
+    <ul class="chips">{about.skills.map((s) => <li>{s}</li>)}</ul>
+    <h3 class="g g-hot">Professional Journey</h3>
+    <ul class="journey">{about.journey.map((j) => <li><Icon name="arrow_right" w="20" /><span>{j}</span></li>)}</ul>
+    <h3 class="g g-hot">Work Philosophy</h3>
+    <p class="about-p">{about.philosophy}</p>
+    <h3 class="g g-hot">Outside of Code</h3>
+    <p class="about-p">{about.outside}</p>
+    {stats?.length > 0 && <ul class="stats">{stats.map(([n, t]) => <li><b class="g g-hot">{n}</b><span>{t}</span></li>)}</ul>}
+    <p class="g g-hot quote">"Build fearlessly. Learn endlessly."</p>
+    <h3 class="g-row"><span class="g g-hot">Let's Collaborate</span><img src="/img/rocket.webp" width="27" height="27" alt="" loading="lazy" /></h3>
+    <p class="reach">Open for freelance projects, <br class="m" />collaboration and hiring.<br />Reach me at <a href={`mailto:${links.email}`}>{links.email}</a></p>
+    <ul class="round">{round.map(([i, u, l]) => <li><a href={u} target="_blank" rel="noopener" aria-label={l}><Icon name={i} w="24" /></a></li>)}</ul>
+  </div>
+</section>

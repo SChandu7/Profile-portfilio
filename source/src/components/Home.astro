@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site, links } from '@content';
+const social = [['s-linkedin', links.linkedin, 'LinkedIn'], ['s-github', links.github, 'GitHub'], ['s-mail', `mailto:${links.email}`, 'Email'], ['s-twitter', links.x, 'X (Twitter)'], ['s-whatsapp', links.whatsapp, 'WhatsApp']];
+---
+<section class="page home" data-page="home" aria-label="Home">
+  <div class="side-menu"><button class="menu-btn" type="button" data-drawer aria-label="Open profile menu" aria-expanded="false"><Icon name="menu" w="24" /></button></div>
+  <div class="social">
+    <p class="follow">Follow Me</p>
+    <i class="line"></i>
+    {social.map(([icon, url, label], k) => <a href={url} target="_blank" rel="noopener" aria-label={label} style={`--k:${k}`}><Icon name={icon} w="15" /></a>)}
+  </div>
+  <div class="intro">
+    <div class="photo-box"><div class="photo"><img src="/img/photo.webp" srcset="/img/photo-480.webp 480w, /img/photo.webp 720w" sizes="(max-width:1024px) 165px, 240px" width="240" height="290" alt={site.name} fetchpriority="high" /></div></div>
+    <div class="words">
+      <h1 class="name">{site.name}</h1>
+      <p class="role"><span>{site.role[0]}&nbsp;</span><span class="g g-blue dev" data-text={site.role[1]}>{site.role[1]}</span></p>
+      <p class="desc desc-d" set:html={site.heroLines.join(' <br>')} />
+      <p class="desc desc-m" set:html={site.heroPhone.join(' <br>')} />
+      <a class="cv" href={links.cv} target="_blank" rel="noopener"><span>Download CV</span><Icon name="download" w="15" /></a>
+    </div>
+  </div>
+</section>

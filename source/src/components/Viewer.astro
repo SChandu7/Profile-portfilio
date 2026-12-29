@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="viewer" tabindex="-1" aria-labelledby="v-title">
+  <div class="v-stage"><img alt="" /><p class="v-wait"></p></div>
+  <div class="v-info">
+    <h3 id="v-title"></h3>
+    <p class="v-sub"></p>
+    <p class="v-text"></p>
+    <p class="v-links"></p>
+  </div>
+  <button class="v-close" type="button" aria-label="Close"><Icon name="close" w="30" /></button>
+</dialog>

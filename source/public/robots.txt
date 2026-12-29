@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /source/
+
+Sitemap: https://profile.chandus7.in/sitemap.xml
