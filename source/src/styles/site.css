@@ -146,7 +146,7 @@ img { display: block }
 .card-a .pill { margin-top: auto }
 /* certificate and achievement cards keep one shape, but grow when the text needs more lines */
 .grid-c, .grid-a { --shape: 1.5 }
-:is(.grid-c, .grid-a) li { display: grid; min-height: auto }
+:is(.grid-c, .grid-a) li { display: grid; grid-template-columns: minmax(0, 1fr); min-height: auto }
 :is(.grid-c, .grid-a) li::before { content: ""; grid-area: 1 / 1; margin: -20px; width: calc(100% + 40px); aspect-ratio: var(--shape) }
 .card-c { grid-area: 1 / 1; height: auto; min-width: 0 }
 .card-c > * { flex: none }
